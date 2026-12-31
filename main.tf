@@ -38,7 +38,10 @@ resource "aws_instance" "wordpress" {
   ami           = data.aws_ami.ubuntu.id # "ami-05b891753d41ff88f" #ubuntu ami
   instance_type = var.INSTANCE_TYPE
   # vpc_security_group_ids = [aws_security_group.wordpress-sec-group.id]
-  user_data       = file("wordpress_script.sh")
+  user_data = templatefile("wordpress_script.sh", {
+    db_password      = var.DB_PASSWORD
+    db_root_password = var.DB_ROOT_PASSWORD
+  })
   key_name        = aws_key_pair.key.id
   subnet_id       = aws_subnet.public-subnet-1.id
   security_groups = ["${aws_security_group.wordpress-sec-group.id}"]

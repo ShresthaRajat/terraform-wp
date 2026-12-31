@@ -3,8 +3,8 @@
 # Some Important variables
 dbname="wordpress_db"
 dbuser="wordpress_user"
-dbpass="password"
-dbroot="root"
+dbpass="${db_password}"
+dbroot="${db_root_password}"
 
 # Setup LAMP server
 apt update
@@ -64,8 +64,8 @@ DocumentRoot /var/www/html/wordpress
      Require all granted
 </Directory>
 
-ErrorLog ${APACHE_LOG_DIR}/your_domain.com_error.log 
-CustomLog ${APACHE_LOG_DIR}/your_domain.com_access.log combined 
+ErrorLog $${APACHE_LOG_DIR}/your_domain.com_error.log 
+CustomLog $${APACHE_LOG_DIR}/your_domain.com_access.log combined 
 </VirtualHost>
 EOF1
 
